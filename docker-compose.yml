@@ -1,0 +1,45 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8080"
+    environment:
+      APP_ENV: development
+      CORS_ORIGINS: http://localhost:3000
+      PORT: 8080
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}
+      GOOGLE_CLOUD_LOCATION: ${GOOGLE_CLOUD_LOCATION:-us-central1}
+      GOOGLE_GENAI_USE_VERTEXAI: ${GOOGLE_GENAI_USE_VERTEXAI:-true}
+      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GCS_BUCKET: ${GCS_BUCKET:-}
+      USE_FIRESTORE: ${USE_FIRESTORE:-false}
+      FIRESTORE_DATABASE: ${FIRESTORE_DATABASE:-(default)}
+      PARALLEL_API_KEY: ${PARALLEL_API_KEY:-}
+      DEV_USE_FIXTURES: ${DEV_USE_FIXTURES:-false}
+      ALLOW_RESEARCH_MOCK: ${ALLOW_RESEARCH_MOCK:-false}
+    # To use a service-account key file instead of `gcloud auth application-
+    # default login` on the host, uncomment this and point
+    # GOOGLE_APPLICATION_CREDENTIALS in your .env at /secrets/gcp-key.json:
+    # volumes:
+    #   - ./gcp-key.json:/secrets/gcp-key.json:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - backend
