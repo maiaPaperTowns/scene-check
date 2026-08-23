@@ -9,8 +9,15 @@ from __future__ import annotations
 
 import os
 from functools import lru_cache
+from pathlib import Path
 
+from dotenv import load_dotenv
 from pydantic import BaseModel
+
+# Loads backend/.env into the process environment for local development.
+# On Cloud Run (or any real deployment) there is no .env file, so this is a
+# no-op and env vars come from the platform instead.
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 
 def _bool_env(name: str, default: bool = False) -> bool:
@@ -36,7 +43,7 @@ class Settings(BaseModel):
     google_application_credentials: str | None = os.getenv(
         "GOOGLE_APPLICATION_CREDENTIALS"
     )
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
     # Gen AI SDK can target Vertex AI (project/location, ADC/service-account
     # creds -- the "real" Google Cloud path) or the Gemini Developer API
     # (a single GEMINI_API_KEY -- convenient for local development). Vertex

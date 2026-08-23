@@ -129,7 +129,7 @@ gcloud run deploy scenecheck-backend \
   --region="$REGION" \
   --service-account="$SA_EMAIL" \
   --allow-unauthenticated \
-  --set-env-vars="APP_ENV=production,GOOGLE_CLOUD_PROJECT=${PROJECT_ID},GOOGLE_CLOUD_LOCATION=${REGION},GOOGLE_GENAI_USE_VERTEXAI=true,GEMINI_MODEL=gemini-2.5-flash,USE_FIRESTORE=true,GCS_BUCKET=${GCS_BUCKET},CORS_ORIGINS=https://YOUR-FRONTEND-DOMAIN" \
+  --set-env-vars="APP_ENV=production,GOOGLE_CLOUD_PROJECT=${PROJECT_ID},GOOGLE_CLOUD_LOCATION=${REGION},GOOGLE_GENAI_USE_VERTEXAI=true,GEMINI_MODEL=gemini-3.6-flash,USE_FIRESTORE=true,GCS_BUCKET=${GCS_BUCKET},CORS_ORIGINS=https://YOUR-FRONTEND-DOMAIN" \
   --set-secrets="PARALLEL_API_KEY=parallel-api-key:latest"
 ```
 
