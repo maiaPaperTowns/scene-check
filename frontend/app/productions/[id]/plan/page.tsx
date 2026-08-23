@@ -21,7 +21,7 @@ function Section({
 }) {
   return (
     <section className="border-t border-ink-100 py-6 first:border-t-0 first:pt-0">
-      <h2 className="font-display text-xl text-ink-950">{title}</h2>
+      <h2 className="font-display text-xl font-bold text-ink-950">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );
@@ -106,7 +106,7 @@ export default function FinalPlanPage({ params }: { params: Promise<{ id: string
 
         <header className="mt-6">
           <p className="label-eyebrow">Final Production Plan</p>
-          <h1 className="mt-1 font-display text-3xl text-ink-950">{plan.production.title}</h1>
+          <h1 className="mt-1 font-display text-3xl font-extrabold text-ink-950">{plan.production.title}</h1>
           <p className="mt-1 text-sm text-ink-500">
             {productionTypeLabel(plan.production)}
             {plan.production.city ? ` · ${plan.production.city}` : ""} · Generated{" "}
@@ -119,24 +119,24 @@ export default function FinalPlanPage({ params }: { params: Promise<{ id: string
           </p>
         </header>
 
-        <div className="mt-6 flex flex-col">
+        <div className="surface mt-6 flex flex-col p-6 print:border-0 print:bg-transparent print:p-0 print:shadow-none print:backdrop-blur-none sm:p-8">
           <Section title="Production Overview">
             <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
               <div>
                 <p className="text-ink-400">Scenes</p>
-                <p className="font-display text-xl text-ink-950">{plan.scene_breakdown.length}</p>
+                <p className="font-display text-xl font-bold text-ink-950">{plan.scene_breakdown.length}</p>
               </div>
               <div>
                 <p className="text-ink-400">Cast</p>
-                <p className="font-display text-xl text-ink-950">{plan.cast.length}</p>
+                <p className="font-display text-xl font-bold text-ink-950">{plan.cast.length}</p>
               </div>
               <div>
                 <p className="text-ink-400">Locations</p>
-                <p className="font-display text-xl text-ink-950">{plan.locations.length}</p>
+                <p className="font-display text-xl font-bold text-ink-950">{plan.locations.length}</p>
               </div>
               <div>
                 <p className="text-ink-400">Unresolved risks</p>
-                <p className="font-display text-xl text-ink-950">{plan.unresolved_risks.length}</p>
+                <p className="font-display text-xl font-bold text-ink-950">{plan.unresolved_risks.length}</p>
               </div>
             </div>
           </Section>
@@ -147,7 +147,7 @@ export default function FinalPlanPage({ params }: { params: Promise<{ id: string
                 .slice()
                 .sort((a, b) => a.scene_number - b.scene_number)
                 .map((s) => (
-                  <div key={s.id} className="flex items-center justify-between gap-3 rounded-lg border border-ink-100 px-3 py-2 text-sm">
+                  <div key={s.id} className="flex items-center justify-between gap-3 rounded-2xl border border-ink-100 bg-white/50 px-3 py-2 text-sm">
                     <span>
                       <span className="font-mono text-ink-400">#{s.scene_number}</span>{" "}
                       {s.heading}

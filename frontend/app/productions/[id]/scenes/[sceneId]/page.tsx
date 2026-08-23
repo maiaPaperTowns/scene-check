@@ -111,7 +111,7 @@ export default function SceneDetailPage({
         <div className="mt-4 flex items-start justify-between gap-4">
           <div>
             <p className="label-eyebrow">Scene {scene.scene_number}</p>
-            <h1 className="mt-1 font-display text-3xl text-ink-950">{scene.heading}</h1>
+            <h1 className="mt-1 font-display text-3xl font-extrabold text-ink-950">{scene.heading}</h1>
           </div>
           <div className="flex flex-col items-end gap-2">
             <RiskBadge level={scene.risk_level} />
@@ -160,7 +160,7 @@ export default function SceneDetailPage({
         </section>
 
         <section className="mt-8">
-          <h2 className="font-display text-xl text-ink-950">Risk findings</h2>
+          <h2 className="font-display text-xl font-bold text-ink-950">Risk findings</h2>
           {scene.findings.length === 0 ? (
             <p className="surface-dim mt-3 p-4 text-sm text-ink-500">
               No major production risks detected in this scene.
@@ -187,7 +187,7 @@ export default function SceneDetailPage({
         </section>
 
         <section className="mt-8">
-          <h2 className="font-display text-xl text-ink-950">External research</h2>
+          <h2 className="font-display text-xl font-bold text-ink-950">External research</h2>
           {scene.research.length === 0 ? (
             <p className="surface-dim mt-3 p-4 text-sm text-ink-500">
               This scene did not trigger external production research.
@@ -224,7 +224,7 @@ export default function SceneDetailPage({
 
         <section className="mt-8 pb-16">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-display text-xl text-ink-950">AI recommendations</h2>
+            <h2 className="font-display text-xl font-bold text-ink-950">AI recommendations</h2>
             {pendingCount > 0 && (
               <span className="text-sm text-amber-700">{pendingCount} awaiting review</span>
             )}

@@ -6,21 +6,21 @@ type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-ink-950 text-paper hover:bg-ink-800 border border-ink-950 disabled:opacity-40",
+    "bg-gradient-to-r from-amber-400 to-amber-500 text-white shadow-pill hover:from-amber-500 hover:to-amber-600 disabled:opacity-40 disabled:shadow-none",
   secondary:
-    "bg-amber-300 text-ink-950 hover:bg-amber-400 border border-amber-400 disabled:opacity-40",
+    "bg-white text-ink-900 border border-ink-100 shadow-card hover:border-amber-300 disabled:opacity-40",
   outline:
-    "bg-transparent text-ink-900 border border-ink-300 hover:border-ink-950 hover:bg-ink-50 disabled:opacity-40",
+    "bg-white/70 text-ink-800 border border-ink-200 hover:border-ink-400 hover:bg-white disabled:opacity-40",
   ghost:
-    "bg-transparent text-ink-600 hover:text-ink-950 hover:bg-ink-50 border border-transparent disabled:opacity-40",
+    "bg-transparent text-ink-600 hover:text-ink-950 hover:bg-white/60 border border-transparent disabled:opacity-40",
   danger:
-    "bg-transparent text-risk-critical border border-risk-critical/40 hover:bg-risk-critical/10 disabled:opacity-40",
+    "bg-transparent text-risk-critical border border-risk-critical/30 hover:bg-risk-critical/10 disabled:opacity-40",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "text-xs px-2.5 py-1.5 gap-1.5 rounded-md",
-  md: "text-sm px-3.5 py-2 gap-2 rounded-lg",
-  lg: "text-base px-5 py-2.5 gap-2 rounded-lg",
+  sm: "text-xs px-3.5 py-1.5 gap-1.5 rounded-full",
+  md: "text-sm px-5 py-2.5 gap-2 rounded-full",
+  lg: "text-base px-6 py-3 gap-2 rounded-full",
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -34,7 +34,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center font-medium transition-colors duration-150 disabled:cursor-not-allowed whitespace-nowrap",
+          "inline-flex items-center justify-center font-semibold transition-all duration-150 disabled:cursor-not-allowed whitespace-nowrap",
           variantClasses[variant],
           sizeClasses[size],
           className

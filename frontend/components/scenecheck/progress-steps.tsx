@@ -15,8 +15,8 @@ export function ProgressSteps({ steps }: { steps: AgentStep[] }) {
         <li
           key={step.step}
           className={cn(
-            "flex items-start gap-3 rounded-lg px-3 py-3 transition-colors",
-            step.status === "running" && "bg-amber-50",
+            "flex items-start gap-3 rounded-2xl px-3 py-3 transition-colors",
+            step.status === "running" && "bg-amber-50/80",
             step.status === "error" && "bg-risk-critical/5"
           )}
         >
@@ -27,7 +27,7 @@ export function ProgressSteps({ steps }: { steps: AgentStep[] }) {
               </span>
             )}
             {step.status === "running" && (
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-white">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-500 text-white">
                 <Loader2 className="h-3 w-3 animate-spin" strokeWidth={3} />
               </span>
             )}

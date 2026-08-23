@@ -11,7 +11,13 @@
     -webkit-font-smoothing: antialiased;
   }
   body {
-    @apply bg-paper text-ink-900 font-sans;
+    @apply text-ink-900 font-sans;
+    background-color: #f7f4f2;
+    background-image:
+      radial-gradient(1100px 700px at 8% 108%, rgba(217, 196, 247, 0.55), transparent 60%),
+      radial-gradient(900px 650px at 100% 100%, rgba(255, 199, 174, 0.5), transparent 60%),
+      radial-gradient(700px 500px at 96% 4%, rgba(255, 214, 228, 0.35), transparent 55%);
+    background-attachment: fixed;
   }
   ::selection {
     @apply bg-amber-200 text-ink-950;
@@ -22,14 +28,23 @@
 }
 
 @layer components {
+  /* Frosted "glass" card -- the base surface used everywhere. */
   .surface {
-    @apply bg-white border border-ink-100 rounded-xl shadow-card;
+    @apply bg-white/80 backdrop-blur-xl border border-white/60 rounded-3xl shadow-glass;
   }
   .surface-dim {
-    @apply bg-paper-dim border border-ink-100 rounded-xl;
+    @apply bg-white/50 backdrop-blur-xl border border-white/50 rounded-3xl;
   }
   .label-eyebrow {
     @apply text-xs font-mono uppercase tracking-widest text-ink-400;
+  }
+  .pill {
+    @apply rounded-full;
+  }
+  /* Small gradient orb used as the SceneCheck mark, echoing a reference
+     wellness-app logo motif -- purely decorative. */
+  .brand-orb {
+    background: conic-gradient(from 210deg, #ff9d7a, #ffd6e4, #d9c4f7, #c3e2f5, #ff9d7a);
   }
 }
 

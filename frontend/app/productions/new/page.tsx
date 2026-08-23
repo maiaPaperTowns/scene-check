@@ -92,7 +92,7 @@ export default function NewProductionPage() {
       <TopNav />
       <main className="mx-auto max-w-2xl px-6 py-12">
         <p className="label-eyebrow">Step 1 of 2</p>
-        <h1 className="mt-2 font-display text-3xl text-ink-950">Create your production</h1>
+        <h1 className="mt-2 font-display text-3xl font-extrabold text-ink-950">Create your production</h1>
         <p className="mt-2 text-ink-600">
           Tell SceneCheck a little about the shoot, then upload your
           screenplay -- or use the included demo screenplay.
@@ -108,7 +108,7 @@ export default function NewProductionPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. The Last Delivery"
-              className="mt-1.5 w-full rounded-lg border border-ink-200 px-3 py-2 text-sm focus:border-amber-400"
+              className="mt-1.5 w-full rounded-2xl border border-ink-200 px-3 py-2 text-sm focus:border-amber-400"
             />
           </div>
 
@@ -122,7 +122,7 @@ export default function NewProductionPage() {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="e.g. Chicago"
-                className="mt-1.5 w-full rounded-lg border border-ink-200 px-3 py-2 text-sm focus:border-amber-400"
+                className="mt-1.5 w-full rounded-2xl border border-ink-200 px-3 py-2 text-sm focus:border-amber-400"
               />
             </div>
             <div>
@@ -133,7 +133,7 @@ export default function NewProductionPage() {
                 id="type"
                 value={productionType}
                 onChange={(e) => setProductionType(e.target.value as ProductionType)}
-                className="mt-1.5 w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm focus:border-amber-400"
+                className="mt-1.5 w-full rounded-2xl border border-ink-200 bg-white px-3 py-2 text-sm focus:border-amber-400"
               >
                 {PRODUCTION_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -148,7 +148,7 @@ export default function NewProductionPage() {
                   placeholder="e.g. Music Video"
                   aria-label="Describe the production type"
                   autoFocus
-                  className="mt-1.5 w-full rounded-lg border border-ink-200 px-3 py-2 text-sm focus:border-amber-400"
+                  className="mt-1.5 w-full rounded-2xl border border-ink-200 px-3 py-2 text-sm focus:border-amber-400"
                 />
               )}
             </div>
@@ -171,7 +171,7 @@ export default function NewProductionPage() {
               role="button"
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && fileInputRef.current?.click()}
-              className={`mt-1.5 flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed p-8 text-center transition-colors ${
+              className={`mt-1.5 flex cursor-pointer flex-col items-center gap-2 rounded-3xl border-2 border-dashed p-8 text-center transition-colors ${
                 dragActive ? "border-amber-400 bg-amber-50" : "border-ink-200 hover:border-ink-400"
               }`}
             >

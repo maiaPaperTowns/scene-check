@@ -74,7 +74,7 @@ export function RecommendationCard({
 
       <p className="mt-2 text-sm text-ink-700">{rec.summary}</p>
 
-      <div className="mt-3 rounded-lg bg-paper-dim px-3 py-2 text-sm">
+      <div className="mt-3 rounded-2xl bg-bloom-yellow/25 px-3.5 py-2.5 text-sm">
         <p className="text-xs font-medium uppercase tracking-wide text-ink-400">
           Suggested action
         </p>
@@ -103,12 +103,12 @@ export function RecommendationCard({
       </button>
 
       {whyOpen && (
-        <div className="mt-3 flex flex-col gap-3 rounded-lg border border-ink-100 bg-white p-4 text-sm animate-slideIn">
+        <div className="mt-3 flex flex-col gap-3 rounded-2xl border border-white/60 bg-white/70 p-4 text-sm backdrop-blur animate-slideIn">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">
               Script evidence
             </p>
-            <p className="mt-1 font-mono text-xs text-ink-700 bg-paper-dim rounded px-2 py-1.5">
+            <p className="mt-1 font-mono text-xs text-ink-700 bg-paper-dim rounded-lg px-2 py-1.5">
               &ldquo;{rec.evidence}&rdquo;
             </p>
           </div>
@@ -176,7 +176,7 @@ export function RecommendationCard({
 
       <Modal open={modifyOpen} onClose={() => setModifyOpen(false)} title="Modify recommendation">
         <p className="text-sm text-ink-500">Original AI suggestion</p>
-        <p className="mt-1 rounded-lg bg-paper-dim px-3 py-2 text-sm text-ink-700 italic">
+        <p className="mt-1 rounded-2xl bg-paper-dim px-3 py-2 text-sm text-ink-700 italic">
           {rec.suggested_action}
         </p>
         <label className="mt-4 block text-sm font-medium text-ink-800" htmlFor="modify-text">
@@ -187,7 +187,7 @@ export function RecommendationCard({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           rows={4}
-          className="mt-1.5 w-full rounded-lg border border-ink-200 p-3 text-sm focus:border-amber-400"
+          className="mt-1.5 w-full rounded-2xl border border-ink-200 p-3 text-sm focus:border-amber-400"
         />
         <div className="mt-4 flex justify-end gap-2">
           <Button variant="ghost" onClick={() => setModifyOpen(false)}>
@@ -213,7 +213,7 @@ export function RecommendationCard({
           value={rejectComment}
           onChange={(e) => setRejectComment(e.target.value)}
           rows={3}
-          className="mt-1.5 w-full rounded-lg border border-ink-200 p-3 text-sm focus:border-amber-400"
+          className="mt-1.5 w-full rounded-2xl border border-ink-200 p-3 text-sm focus:border-amber-400"
           placeholder="e.g. Not applicable for this shoot day"
         />
         <div className="mt-4 flex justify-end gap-2">

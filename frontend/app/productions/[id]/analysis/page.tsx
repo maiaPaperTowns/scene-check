@@ -48,7 +48,7 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
       <TopNav productionTitle={production?.title} productionId={id} />
       <main className="mx-auto max-w-2xl px-6 py-14">
         <p className="label-eyebrow">Analyzing {production?.title ?? "your screenplay"}</p>
-        <h1 className="mt-2 font-display text-3xl text-ink-950">
+        <h1 className="mt-2 font-display text-3xl font-extrabold text-ink-950">
           Your AI production crew is working
         </h1>
         <p className="mt-2 text-ink-600">
@@ -66,13 +66,13 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
 
         <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-ink-100">
           <div
-            className="h-full rounded-full bg-amber-400 transition-all duration-500"
+            className="h-full rounded-full bg-gradient-to-r from-amber-400 to-amber-500 transition-all duration-500"
             style={{ width: `${(completedCount / total) * 100}%` }}
           />
         </div>
 
         {run?.status === "COMPLETED" && (
-          <div className="mt-6 flex items-center justify-between rounded-xl border border-risk-low/30 bg-risk-low/5 p-4">
+          <div className="mt-6 flex items-center justify-between rounded-3xl border border-risk-low/30 bg-risk-low/5 p-4">
             <p className="text-sm font-medium text-risk-low">
               Analysis complete. Opening your dashboard...
             </p>
@@ -83,7 +83,7 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
         )}
 
         {run?.status === "FAILED" && (
-          <div className="mt-6 flex flex-col gap-3 rounded-xl border border-risk-critical/30 bg-risk-critical/5 p-4">
+          <div className="mt-6 flex flex-col gap-3 rounded-3xl border border-risk-critical/30 bg-risk-critical/5 p-4">
             <div className="flex items-start gap-2">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-risk-critical" />
               <div>

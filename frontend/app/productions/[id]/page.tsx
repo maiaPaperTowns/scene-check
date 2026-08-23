@@ -94,7 +94,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
               {productionTypeLabel(production)}
               {production.city ? ` · ${production.city}` : ""}
             </p>
-            <h1 className="mt-1 font-display text-3xl text-ink-950">{production.title}</h1>
+            <h1 className="mt-1 font-display text-3xl font-extrabold text-ink-950">{production.title}</h1>
           </div>
           <Button onClick={() => router.push(`/productions/${id}/plan`)} variant="outline">
             View Final Plan <ArrowRight className="h-4 w-4" />
@@ -117,7 +117,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
 
         <div className="mt-10">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display text-xl text-ink-950">Scenes</h2>
+            <h2 className="font-display text-xl font-bold text-ink-950">Scenes</h2>
             <span className="text-sm text-ink-400">
               {filteredScenes.length} of {scenes.length}
             </span>
