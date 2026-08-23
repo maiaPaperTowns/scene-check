@@ -17,6 +17,7 @@ import {
   type FilterKey,
 } from "@/components/scenecheck/scene-filters";
 import { getProductionDetail } from "@/lib/api";
+import { productionTypeLabel } from "@/lib/utils";
 import type { ProductionDetail } from "@/lib/types";
 
 export default function DashboardPage({ params }: { params: Promise<{ id: string }> }) {
@@ -90,7 +91,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="label-eyebrow">
-              {production.production_type}
+              {productionTypeLabel(production)}
               {production.city ? ` · ${production.city}` : ""}
             </p>
             <h1 className="mt-1 font-display text-3xl text-ink-950">{production.title}</h1>

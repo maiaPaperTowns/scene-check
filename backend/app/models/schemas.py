@@ -311,6 +311,9 @@ class ProductionCreate(BaseModel):
     title: str
     city: Optional[str] = None
     production_type: ProductionType = ProductionType.OTHER
+    # Only meaningful when production_type == OTHER -- the user's own label,
+    # e.g. "Music Video". Ignored otherwise.
+    production_type_other: Optional[str] = None
 
 
 class Production(BaseModel):
@@ -318,6 +321,7 @@ class Production(BaseModel):
     title: str
     city: Optional[str] = None
     production_type: ProductionType = ProductionType.OTHER
+    production_type_other: Optional[str] = None
     created_at: datetime = Field(default_factory=_now)
     status: str = "DRAFT"
     screenplay_filename: Optional[str] = None

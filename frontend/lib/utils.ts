@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import type { ProductionType } from "./types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -11,6 +12,16 @@ export function formatDate(iso: string): string {
     month: "short",
     day: "numeric",
   });
+}
+
+export function productionTypeLabel(production: {
+  production_type: ProductionType;
+  production_type_other: string | null;
+}): string {
+  if (production.production_type === "Other" && production.production_type_other) {
+    return production.production_type_other;
+  }
+  return production.production_type;
 }
 
 export function formatDateTime(iso: string): string {

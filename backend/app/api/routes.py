@@ -96,6 +96,11 @@ def create_production(payload: ProductionCreate) -> Production:
         title=payload.title,
         city=payload.city,
         production_type=payload.production_type,
+        production_type_other=(
+            payload.production_type_other.strip()
+            if payload.production_type == ProductionType.OTHER and payload.production_type_other
+            else None
+        ),
     )
     return store.create_production(production)
 

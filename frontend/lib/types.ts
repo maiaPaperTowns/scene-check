@@ -73,6 +73,7 @@ export interface Production {
   title: string;
   city: string | null;
   production_type: ProductionType;
+  production_type_other: string | null;
   created_at: string;
   status: string;
   screenplay_filename: string | null;

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/badge";
 import { RiskBadge } from "@/components/scenecheck/risk-badge";
 import { getFinalPlan } from "@/lib/api";
-import { formatDateTime } from "@/lib/utils";
+import { formatDateTime, productionTypeLabel } from "@/lib/utils";
 import { ApiError } from "@/lib/api";
 import type { FinalPlan } from "@/lib/types";
 
@@ -108,7 +108,7 @@ export default function FinalPlanPage({ params }: { params: Promise<{ id: string
           <p className="label-eyebrow">Final Production Plan</p>
           <h1 className="mt-1 font-display text-3xl text-ink-950">{plan.production.title}</h1>
           <p className="mt-1 text-sm text-ink-500">
-            {plan.production.production_type}
+            {productionTypeLabel(plan.production)}
             {plan.production.city ? ` · ${plan.production.city}` : ""} · Generated{" "}
             {formatDateTime(plan.generated_at)}
           </p>

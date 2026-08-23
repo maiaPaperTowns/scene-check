@@ -27,15 +27,22 @@ export default function NewProductionPage() {
   const [title, setTitle] = useState("");
   const [city, setCity] = useState("");
   const [productionType, setProductionType] = useState<ProductionType>("Short Film");
+  const [productionTypeOther, setProductionTypeOther] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  const canSubmit = title.trim().length > 0 && !submitting;
+  const isOther = productionType === "Other";
+  const canSubmit =
+    title.trim().length > 0 && (!isOther || productionTypeOther.trim().length > 0) && !submitting;
 
   async function handleSubmit(useDemo: boolean) {
     if (!title.trim()) {
       toast.push("Give your production a title first.", "error");
+      return;
+    }
+    if (isOther && !productionTypeOther.trim()) {
+      toast.push("Tell us what kind of production this is.", "error");
       return;
     }
     if (!useDemo && !file) {
@@ -48,6 +55,7 @@ export default function NewProductionPage() {
         title: title.trim(),
         city: city.trim() || undefined,
         production_type: productionType,
+        production_type_other: isOther ? productionTypeOther.trim() : undefined,
       });
 
       if (useDemo) {
@@ -133,6 +141,16 @@ export default function NewProductionPage() {
                   </option>
                 ))}
               </select>
+              {isOther && (
+                <input
+                  value={productionTypeOther}
+                  onChange={(e) => setProductionTypeOther(e.target.value)}
+                  placeholder="e.g. Music Video"
+                  aria-label="Describe the production type"
+                  autoFocus
+                  className="mt-1.5 w-full rounded-lg border border-ink-200 px-3 py-2 text-sm focus:border-amber-400"
+                />
+              )}
             </div>
           </div>
 

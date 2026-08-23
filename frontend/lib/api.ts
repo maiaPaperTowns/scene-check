@@ -62,6 +62,7 @@ export function createProduction(payload: {
   title: string;
   city?: string;
   production_type: ProductionType;
+  production_type_other?: string;
 }) {
   return request<Production>("/api/productions", {
     method: "POST",
