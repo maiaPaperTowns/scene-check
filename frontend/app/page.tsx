@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ArrowUpRight, FileText, Search, ShieldAlert, Users, ClipboardCheck, Loader2 } from "lucide-react";
+import { ArrowRight, FileText, Search, ShieldAlert, Users, ClipboardCheck, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { createProduction, useDemoScreenplay } from "@/lib/api";
@@ -96,28 +95,27 @@ export default function LandingPage() {
         <section className="mx-auto max-w-5xl px-6 pb-16">
           <p className="label-eyebrow mb-1 text-center">How it works</p>
           <p className="mb-4 text-center text-sm text-ink-500">
-            Every step below happens in one run -- click any tile to start.
+            One run through SceneCheck moves through all six of these steps.
           </p>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {FLOW.map((step) => (
-              <Link
+            {FLOW.map((step, i) => (
+              <div
                 key={step.label}
-                href="/productions/new"
-                className="group relative flex h-40 flex-col justify-between overflow-hidden rounded-3xl border border-white/60 p-4 shadow-glass transition-transform duration-200 hover:-translate-y-0.5 sm:h-48 sm:p-5"
+                className="relative flex h-40 flex-col justify-between overflow-hidden rounded-3xl border border-white/60 p-4 shadow-glass sm:h-48 sm:p-5"
                 style={{ backgroundImage: step.gradient }}
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 shadow-card backdrop-blur">
-                  <step.icon className="h-4 w-4 text-ink-800" />
-                </span>
-                <div className="flex items-end justify-between">
-                  <span className="font-display text-base font-bold text-ink-950 sm:text-lg">
-                    {step.label}
+                <div className="flex items-center justify-between">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 shadow-card backdrop-blur">
+                    <step.icon className="h-4 w-4 text-ink-800" />
                   </span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/80 text-ink-800 shadow-card">
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span className="font-mono text-xs font-semibold text-ink-700/70">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-              </Link>
+                <span className="font-display text-base font-bold text-ink-950 sm:text-lg">
+                  {step.label}
+                </span>
+              </div>
             ))}
           </div>
         </section>
