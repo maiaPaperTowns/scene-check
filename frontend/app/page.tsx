@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, FileText, Search, ShieldAlert, Users, ClipboardCheck, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -93,11 +94,15 @@ export default function LandingPage() {
         </section>
 
         <section className="mx-auto max-w-5xl px-6 pb-16">
-          <p className="label-eyebrow mb-4 text-center">How it works</p>
+          <p className="label-eyebrow mb-1 text-center">How it works</p>
+          <p className="mb-4 text-center text-sm text-ink-500">
+            Every step below happens in one run -- click any tile to start.
+          </p>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {FLOW.map((step) => (
-              <div
+              <Link
                 key={step.label}
+                href="/productions/new"
                 className="group relative flex h-40 flex-col justify-between overflow-hidden rounded-3xl border border-white/60 p-4 shadow-glass transition-transform duration-200 hover:-translate-y-0.5 sm:h-48 sm:p-5"
                 style={{ backgroundImage: step.gradient }}
               >
@@ -112,7 +117,7 @@ export default function LandingPage() {
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
