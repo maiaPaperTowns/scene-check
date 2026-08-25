@@ -16,6 +16,8 @@
 
 Built for **Agentic Cinema: The Blockbuster Hackathon** (Parallel track)
 
+**🔴 Live app:** [frontend-kappa-jet-43.vercel.app](https://frontend-kappa-jet-43.vercel.app) &nbsp;|&nbsp; **API:** [scenecheck-backend.onrender.com](https://scenecheck-backend.onrender.com/api/health)
+
 [Getting Started](#-getting-started) •
 [Architecture](#-architecture) •
 [Demo](#-demo) •
